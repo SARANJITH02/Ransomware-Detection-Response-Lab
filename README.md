@@ -407,11 +407,11 @@ A baseline tells you what "normal" looks like. Without it, you can't distinguish
 
 *Splunk showing 1,946 baseline events from DESKTOP-CE6SSAK on July 5. EventCode 4688 dominates — normal process creation activity. Flat, steady event rate confirms healthy baseline.*
 
-![Wireshark Baseline Capture on vmnet1](<img width="1600" height="833" alt="wireshark" src="https://github.com/user-attachments/assets/e92f26ee-633e-46e5-87ed-9dd5f14e032f" />
-)
+<img width="1600" height="833" alt="wireshark" src="https://github.com/user-attachments/assets/e92f26ee-633e-46e5-87ed-9dd5f14e032f" />
+
 *Wireshark capturing on vmnet1 interface — shows Wazuh agent traffic (TCP port 1514) and Splunk forwarder traffic (port 9997) between VM (192.168.176.128) and Kali host (192.168.176.1). DNS queries to Microsoft domains returning ICMP unreachable — confirms host-only isolation working.*
 
-![Windows VM Baseline Activity — whoami in CMD]<img width="1024" height="776" alt="whoami" src="https://github.com/user-attachments/assets/2fdb7726-4c5c-4ed5-be35-5a26e6c8e386" />
+<img width="1024" height="776" alt="whoami" src="https://github.com/user-attachments/assets/2fdb7726-4c5c-4ed5-be35-5a26e6c8e386" />
 
 *Windows VM baseline activity — whoami command run in CMD showing user desktop-ce6ssak\karansaran. This was captured by both Wazuh and Splunk, confirming end-to-end log pipeline is working.*
 
@@ -479,7 +479,7 @@ Copy-Item "C:\AtomicRedTeam\powershell-yaml" -Destination "C:\Windows\System32\W
 
 **Atomic Red Team Download on Kali (HTTP Server Transfer):**
 
-![Atomic Red Team Downloaded on Kali via wget]<img width="1876" height="806" alt="infection2" src="https://github.com/user-attachments/assets/72597e49-abf2-4c38-b4d2-1a0d6112fb07" />
+<img width="1876" height="806" alt="infection2" src="https://github.com/user-attachments/assets/72597e49-abf2-4c38-b4d2-1a0d6112fb07" />
 
 *Kali Linux terminal showing wget downloading Atomic Red Team framework files (invoke-atomicredteam.zip and atomics.zip) from GitHub. Files transferred to Windows VM via Python HTTP server since VM has no internet access.*
 
