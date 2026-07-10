@@ -1,4 +1,4 @@
-<img width="1876" height="806" alt="infection2" src="https://github.com/user-attachments/assets/ceb51e0b-d433-4e78-8b3c-28c21443340d" /># Ransomware Detection & Response Lab
+# Ransomware Detection & Response Lab
 ### A Complete SOC Analyst Home Lab Project
 
 > **Beginner-friendly guide** — This document covers everything from environment setup to detection, analysis, and incident reporting. If you're a student or junior SOC analyst looking to build a hands-on portfolio project, follow this guide step by step.
