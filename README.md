@@ -359,8 +359,8 @@ All 3 green? You're ready to proceed.
 
 **Day 1 — Lab Setup Proof:**
 
-![Windows VM Program Files — Agents Installed](<img width="1230" height="823" alt="filemanager" src="https://github.com/user-attachments/assets/75f52c1a-e63f-42db-be04-a1d56f200563" />
-)
+![Windows VM Program Files — Agents Installed]<img width="1230" height="823" alt="filemanager" src="https://github.com/user-attachments/assets/75f52c1a-e63f-42db-be04-a1d56f200563" />
+
 *Windows 10 VM Program Files showing SplunkUniversalForwarder and ossec-agent (Wazuh) both installed and present. Confirms Day 1 setup complete.*
 
 ---
@@ -395,28 +395,28 @@ A baseline tells you what "normal" looks like. Without it, you can't distinguish
 
 **Baseline Evidence Screenshots:**
 
-![Wazuh Baseline Events — 9 hits, low severity](<img width="1600" height="772" alt="wazuh usual log" src="https://github.com/user-attachments/assets/adb79d4a-4d56-434d-b7de-0848ffc4de4e" />
-)
+![Wazuh Baseline Events — 9 hits, low severity]<img width="1600" height="772" alt="wazuh usual log" src="https://github.com/user-attachments/assets/adb79d4a-4d56-434d-b7de-0848ffc4de4e" />
+
 *Wazuh Threat Hunting showing sparse baseline events from Victim-Win10 — Windows Logon Success, File added, Wazuh agent started/stopped. Only 9 hits in 24 hours. Max severity level 5. This is what "normal" looks like before the attack.*
 
-![Splunk Baseline — whoami process captured](<img width="1600" height="772" alt="splunk" src="https://github.com/user-attachments/assets/9e5fb9b3-a515-41be-8fbb-ce9e48813bb9" />
-)
+![Splunk Baseline — whoami process captured]<img width="1600" height="772" alt="splunk" src="https://github.com/user-attachments/assets/9e5fb9b3-a515-41be-8fbb-ce9e48813bb9" />
+
 *Splunk capturing baseline activity — whoami.exe process execution (C:\Windows\System32\whoami.exe) at 07:57 AM. EventCode 4688 process creation. Shows Splunk is receiving Windows Security logs correctly.*
 
-![Splunk Baseline — 1,946 events from VM](<img width="1600" height="765" alt="splunk1" src="https://github.com/user-attachments/assets/7d3538ab-111e-40dd-96f8-d47c7b0d6c3d" />
-)
+![Splunk Baseline — 1,946 events from VM]<img width="1600" height="765" alt="splunk1" src="https://github.com/user-attachments/assets/7d3538ab-111e-40dd-96f8-d47c7b0d6c3d" />
+
 *Splunk showing 1,946 baseline events from DESKTOP-CE6SSAK on July 5. EventCode 4688 dominates — normal process creation activity. Flat, steady event rate confirms healthy baseline.*
 
 ![Wireshark Baseline Capture on vmnet1](<img width="1600" height="833" alt="wireshark" src="https://github.com/user-attachments/assets/e92f26ee-633e-46e5-87ed-9dd5f14e032f" />
 )
 *Wireshark capturing on vmnet1 interface — shows Wazuh agent traffic (TCP port 1514) and Splunk forwarder traffic (port 9997) between VM (192.168.176.128) and Kali host (192.168.176.1). DNS queries to Microsoft domains returning ICMP unreachable — confirms host-only isolation working.*
 
-![Windows VM Baseline Activity — whoami in CMD](<img width="1024" height="776" alt="whoami" src="https://github.com/user-attachments/assets/2fdb7726-4c5c-4ed5-be35-5a26e6c8e386" />
-)
+![Windows VM Baseline Activity — whoami in CMD]<img width="1024" height="776" alt="whoami" src="https://github.com/user-attachments/assets/2fdb7726-4c5c-4ed5-be35-5a26e6c8e386" />
+
 *Windows VM baseline activity — whoami command run in CMD showing user desktop-ce6ssak\karansaran. This was captured by both Wazuh and Splunk, confirming end-to-end log pipeline is working.*
 
-![Windows VM Task Manager — Normal Processes](<img width="1600" height="772" alt="wind10 in vm" src="https://github.com/user-attachments/assets/69a9ca12-c3a1-45f7-9cd5-af8d9eaf1eae" />
-)
+![Windows VM Task Manager — Normal Processes]<img width="1600" height="772" alt="wind10 in vm" src="https://github.com/user-attachments/assets/69a9ca12-c3a1-45f7-9cd5-af8d9eaf1eae" />
+
 *Windows VM Task Manager showing normal baseline processes: Edge, Paint, File Explorer, CMD. ossec-agent folder visible in File Explorer quick access — confirms Wazuh agent running. Sysmon folder in Downloads confirms Sysmon installed.*
 
 8. Take VM snapshot — this is your safety net:
@@ -479,12 +479,12 @@ Copy-Item "C:\AtomicRedTeam\powershell-yaml" -Destination "C:\Windows\System32\W
 
 **Atomic Red Team Download on Kali (HTTP Server Transfer):**
 
-![Atomic Red Team Downloaded on Kali via wget](<img width="1876" height="806" alt="infection2" src="https://github.com/user-attachments/assets/72597e49-abf2-4c38-b4d2-1a0d6112fb07" />
-)
+![Atomic Red Team Downloaded on Kali via wget]<img width="1876" height="806" alt="infection2" src="https://github.com/user-attachments/assets/72597e49-abf2-4c38-b4d2-1a0d6112fb07" />
+
 *Kali Linux terminal showing wget downloading Atomic Red Team framework files (invoke-atomicredteam.zip and atomics.zip) from GitHub. Files transferred to Windows VM via Python HTTP server since VM has no internet access.*
 
-![Atomic Red Team Extracted on Windows VM](<img width="849" height="585" alt="infection3" src="https://github.com/user-attachments/assets/201261ab-01b8-4f9d-a245-a215647a93cb" />
-)
+![Atomic Red Team Extracted on Windows VM]<img width="849" height="585" alt="infection3" src="https://github.com/user-attachments/assets/201261ab-01b8-4f9d-a245-a215647a93cb" />
+
 *Windows PowerShell showing Expand-Archive extracting both zip files and Rename-Item renaming folders to correct names — invoke-atomicredteam and atomics. Framework setup complete.*
 
 **Detonate T1486:**
@@ -521,16 +521,16 @@ C:\Users\karansaran\AppData\Local\Temp\Invoke-AtomicTest-ExecutionLog.csv
 
 **Detonation Evidence:**
 
-![Atomic Red Team T1486 Detonation Output](<img width="909" height="370" alt="infection" src="https://github.com/user-attachments/assets/0e980890-1358-4d9b-8de6-40bd60183836" />
-)
+![Atomic Red Team T1486 Detonation Output]<img width="909" height="370" alt="infection" src="https://github.com/user-attachments/assets/0e980890-1358-4d9b-8de6-40bd60183836" />
+
 *PowerShell output showing T1486 tests executing — T1486-5 (PureLocker) and T1486-10 (Akira) both returned Exit code 0 (success). T1486-8 and T1486-9 skipped as tools not installed — expected behavior.*
 
-![Splunk Detecting Attack Events During Infection](<img width="1920" height="919" alt="detection in splunk" src="https://github.com/user-attachments/assets/46264a44-ebcc-4ef9-882f-535958b9e65d" />
-)
+![Splunk Detecting Attack Events During Infection]<img width="1920" height="919" alt="detection in splunk" src="https://github.com/user-attachments/assets/46264a44-ebcc-4ef9-882f-535958b9e65d" />
+
 *Splunk showing 2,076 events during the attack window (July 6-7) with EventCode 4688 flooding in — rapid process creation spike confirming ransomware simulation executing. Timeline bar chart shows concentrated burst of activity.*
 
-![Ransom Note and Attack Files on Desktop](<img width="1920" height="1080" alt="malware files" src="https://github.com/user-attachments/assets/48a7490b-5773-4ebd-926f-9f6b653608bf" />
-)
+![Ransom Note and Attack Files on Desktop]<img width="1920" height="1080" alt="malware files" src="https://github.com/user-attachments/assets/48a7490b-5773-4ebd-926f-9f6b653608bf" />
+
 *Windows VM Desktop showing akira_readme.txt (5,408 bytes) and YOUR_FILES.txt created by the Akira simulation at 11:21 AM on July 7, 2026. These are the ransom notes dropped by T1486-10.*
 
 ---
@@ -568,25 +568,25 @@ data.win.system.channel: Microsoft-Windows-Sysmon/Operational
 
 **Wazuh Detection Screenshots:**
 
-![Wazuh FIM — 75 File Creation Hits](<img width="1919" height="880" alt="file added" src="https://github.com/user-attachments/assets/88798600-d6e9-4ab9-b58f-5ca126ad55a8" />
-)
+![Wazuh FIM — 75 File Creation Hits]<img width="1919" height="880" alt="file added" src="https://github.com/user-attachments/assets/88798600-d6e9-4ab9-b58f-5ca126ad55a8" />
+
 *Wazuh File Integrity Monitoring showing 75 "File added to the system" alerts (Rule 554, Level 5) from Windows10-VM. Mass file creation in AppData\Local\Temp at rapid succession timestamps — confirms automated ransomware behavior.*
 
-![Wazuh High Severity Alerts During Attack](<img width="1915" height="908" alt="wazuh alerts in infected" src="https://github.com/user-attachments/assets/d6b4deea-8505-40e7-b76a-8f9f87c77eb4" />
-)
+![Wazuh High Severity Alerts During Attack]<img width="1915" height="908" alt="wazuh alerts in infected" src="https://github.com/user-attachments/assets/d6b4deea-8505-40e7-b76a-8f9f87c77eb4" />
+
 *Wazuh Discover showing 42 high-severity alerts (rule.level: 7-11) during attack window. "Executable file dropped in folder commonly used by malware" rule triggered — Wazuh's built-in malware detection confirming the attack.*
 
-![Wazuh Malware Rule Detail — Rule 92213](<img width="1919" height="911" alt="malware" src="https://github.com/user-attachments/assets/39d614fa-bb1b-48b6-b52b-a41d59e2e41c" />
-)
+![Wazuh Malware Rule Detail — Rule 92213]<img width="1919" height="911" alt="malware" src="https://github.com/user-attachments/assets/39d614fa-bb1b-48b6-b52b-a41d59e2e41c" />
+
 *Wazuh expanded alert showing rule.description: "Executable file dropped in folder commonly used by malware", rule.id 92213, fired 27 times. Sysmon EventID 11 detected suspicious DLL files dropped in Temp by cleanmgr.exe.*
 
-![Wazuh Sysmon Event ID 11 — PowerShell File Creation](<img width="1916" height="920" alt="eve1 wazuh" src="https://github.com/user-attachments/assets/ed4ceeb8-92a2-457b-bcf1-ae183d1a93cc" />
-)
+![Wazuh Sysmon Event ID 11 — PowerShell File Creation]<img width="1916" height="920" alt="eve1 wazuh" src="https://github.com/user-attachments/assets/ed4ceeb8-92a2-457b-bcf1-ae183d1a93cc" />
+
 *Wazuh Discover expanded document — Sysmon Event ID 11, powershell.exe (PID 6408) created __PSScriptPolicyTest_dkvvtn0d.3xf.ps1 in AppData\Local\Temp at 14:35:31. Confirms PowerShell as the attack process.*
 
-![Wazuh Log Analysis — Attack Timeline](<img width="1915" height="908" alt="wazuh alerts in infected" src="https://github.com/user-attachments/assets/91064bbc-adb3-42d2-9551-1badf39c55fc" />
+![Wazuh Log Analysis — Attack Timeline]<img width="1915" height="908" alt="wazuh alerts in infected" src="https://github.com/user-attachments/assets/91064bbc-adb3-42d2-9551-1badf39c55fc" />
 <img width="1915" height="908" alt="analyse in log" src="https://github.com/user-attachments/assets/d887a53d-7a0a-4ece-bbc2-47d338be5589" />
-)
+
 *Wazuh showing high-severity events (rule.level 7-11) during attack timeframe. Clear spike pattern visible — events cluster around attack execution, silent during baseline. This contrast is the core of detection.*
 
 **SPL queries to search Wazuh alerts in Splunk:**
@@ -636,16 +636,16 @@ index=* host="DESKTOP-CE6SSAK"
 | 4624 | 146 | Logon events |
 | 4672 | 137 | Special privilege logon |
 
-![Splunk Event Spike — July 7 Attack Day](<img width="1913" height="830" alt="date log" src="https://github.com/user-attachments/assets/f6dd4b90-f410-4d32-8f64-a3aadb9881e2" />
-)
+![Splunk Event Spike — July 7 Attack Day]<img width="1913" height="830" alt="date log" src="https://github.com/user-attachments/assets/f6dd4b90-f410-4d32-8f64-a3aadb9881e2" />
+
 *Splunk timechart (span=1d) showing event count by day — July 7 (attack day) peaks at 2,710 events vs July 5 baseline of 2,570. Clear volume spike on attack day confirms detection.*
 
-![Splunk EventCode Distribution on Attack Day](<img width="1914" height="862" alt="event code splunk" src="https://github.com/user-attachments/assets/067b3c80-5a1f-4f2f-97f4-2d33bebfaf7d" />
-)
+![Splunk EventCode Distribution on Attack Day]<img width="1914" height="862" alt="event code splunk" src="https://github.com/user-attachments/assets/067b3c80-5a1f-4f2f-97f4-2d33bebfaf7d" />
+
 *Splunk EventType bar chart visualization for July 7 — EventType 0 dominates at 2,592 events (95.6%). Massive process and system activity volume during attack window.*
 
-![Splunk EventCode Breakdown — 4688 Dominates](<img width="1415" height="441" alt="eventid" src="https://github.com/user-attachments/assets/141647de-ab79-4e3c-bd19-64b3711789e0" />
-)
+![Splunk EventCode Breakdown — 4688 Dominates]<img width="1415" height="441" alt="eventid" src="https://github.com/user-attachments/assets/141647de-ab79-4e3c-bd19-64b3711789e0" />
+
 *Splunk field analysis showing EventCode distribution — 4688 (process creation) leads at 1,506 events (55.5%), followed by 5379 (credential reads) at 720 events. Process creation spike is key ransomware indicator.*
 
 **Process creation search (find the ransomware process):**
@@ -657,11 +657,11 @@ index=* host="DESKTOP-CE6SSAK" EventCode=4688
 | sort _time
 ```
 
-![Splunk Process Creation — ipconfig Reconnaissance](<img width="1920" height="928" alt="process creation" src="https://github.com/user-attachments/assets/9ffedb83-95a3-47ca-bdf6-ac80022e52aa" />)
+![Splunk Process Creation — ipconfig Reconnaissance]<img width="1920" height="928" alt="process creation" src="https://github.com/user-attachments/assets/9ffedb83-95a3-47ca-bdf6-ac80022e52aa" />
 *Splunk EventCode 4688 expanded event showing cmd.exe spawning ipconfig.exe (New Process: C:\Windows\System32\ipconfig.exe, Creator: C:\Windows\System32\cmd.exe). Network reconnaissance activity captured.*
 
-![Splunk whoami Execution — Baseline Recon](<img width="1918" height="926" alt="splunk whomai" src="https://github.com/user-attachments/assets/208c00ad-7c43-4f7a-a417-721706398f64" />
-)
+![Splunk whoami Execution — Baseline Recon]<img width="1918" height="926" alt="splunk whomai" src="https://github.com/user-attachments/assets/208c00ad-7c43-4f7a-a417-721706398f64" />
+
 *Splunk catching whoami.exe execution (C:\Windows\System32\whoami.exe) at 07:57 AM on July 5 — baseline reconnaissance activity. Confirms Splunk is capturing all process creation events correctly.*
 
 **Find ransom note creation:**
@@ -680,7 +680,7 @@ index=* host="DESKTOP-CE6SSAK" Creator_Process_Name="*"
 
 Notable finding: `ipconfig.exe` spawned from `cmd.exe` — typical attacker reconnaissance to map network.
 
-![Splunk Rare Process Detection — Recon Identified](<img width="1870" height="921" alt="creator process" src="https://github.com/user-attachments/assets/bebb10d1-38d6-40f4-8fe9-7f3446afbb52" />)
+![Splunk Rare Process Detection — Recon Identified]<img width="1870" height="921" alt="creator process" src="https://github.com/user-attachments/assets/bebb10d1-38d6-40f4-8fe9-7f3446afbb52" />
 *Splunk rare process analysis showing unusual creator processes — OneDriveStandaloneUpdater.exe, Defrag.exe, WerFault.exe appearing only once each. Rare process hunting identifies low-frequency suspicious executions during the attack window.*
 
 ### Wireshark Analysis
@@ -694,8 +694,8 @@ Notable finding: `ipconfig.exe` spawned from `cmd.exe` — typical attacker reco
 | 192.168.176.128 ↔ 192.168.176.1 | 130,940 | **179 MB** | Massive log forwarding spike to Kali (Wazuh + Splunk) during attack |
 | 192.168.176.128 ↔ 192.168.176.255 | 15 | 2 KB | Broadcast traffic — normal |
 
-![Wireshark Conversations — 179MB Traffic Spike](<img width="1920" height="870" alt="wireshark convo" src="https://github.com/user-attachments/assets/e64e8e31-a638-41e3-be73-f84723faf03f" />
-)
+![Wireshark Conversations — 179MB Traffic Spike]<img width="1920" height="870" alt="wireshark convo" src="https://github.com/user-attachments/assets/e64e8e31-a638-41e3-be73-f84723faf03f" />
+
 *Wireshark Conversations view (IPv4) from ransomware-vm.pcapng — 130,940 packets / 179MB between VM (192.168.176.128) and Kali host (192.168.176.1). Massive log forwarding spike during attack. No unknown external IPs — confirms no C2 communication.*
 
 **DNS analysis (filter: `ip.src == 192.168.176.128 && dns`):**
@@ -705,8 +705,8 @@ Notable finding: `ipconfig.exe` spawned from `cmd.exe` — typical attacker reco
 - DNS retransmissions observed — VM keeps retrying because no response arrives
 - **No suspicious/unknown domains detected** — no C2 callback (expected for Atomic Red Team simulation)
 
-![Wireshark DNS Analysis — No C2 Detected](<img width="1905" height="902" alt="wireshark c2 check" src="https://github.com/user-attachments/assets/75cdd490-794e-41b1-8492-f997568e3476" />
-)
+![Wireshark DNS Analysis — No C2 Detected]<img width="1905" height="902" alt="wireshark c2 check" src="https://github.com/user-attachments/assets/75cdd490-794e-41b1-8492-f997568e3476" />
+
 *Wireshark DNS filter (ip.src == 192.168.176.128 && dns) showing repeated queries to edge.microsoft.com and g.live.com — all returning ICMP Destination Unreachable. DNS retransmissions visible. No suspicious external domains. Confirms zero C2 communication.*
 
 **Key Wireshark filters used:**
